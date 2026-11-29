@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "input=$(cat); cmd=$(printf \"%s\" \"$input\" | jq -r '.tool_input.command // \"\"'); printf \"%s\" \"$cmd\" | grep -qE '(^|[^[:alnum:]_])gh pr create' || exit 0; base=$(printf \"%s\" \"$cmd\" | sed -nE 's/.*(--base|-B)[= ]+[\"'\\'']?([^ \"'\\'']+).*/\\2/p' | head -1); base=${base:-main}; git fetch origin \"$base\" && BEHIND=$(git rev-list --count HEAD..origin/\"$base\") && if [ \"$BEHIND\" -gt 0 ]; then git rebase origin/\"$base\" && git push --force-with-lease origin \"$(git branch --show-current)\"; fi"
+            "command": "input=$(cat); cmd=$(printf \"%s\" \"$input\" | jq -r '.tool_input.command // \"\"'); line=$(printf \"%s\\n\" \"$cmd\" | grep -E '^[[:space:]]*(cd [^&;|]+&&[[:space:]]*)?gh pr create( |$)' | head -1); [ -z \"$line\" ] && exit 0; base=$(printf \"%s\" \"$line\" | sed -nE 's/.*(--base|-B)[= ]+[\"'\\'']?([^ \"'\\'']+).*/\\2/p'); base=${base:-main}; git fetch origin \"$base\" && BEHIND=$(git rev-list --count HEAD..origin/\"$base\") && if [ \"$BEHIND\" -gt 0 ]; then git rebase origin/\"$base\" && git push --force-with-lease origin \"$(git branch --show-current)\"; fi"
           }
         ]
       }
