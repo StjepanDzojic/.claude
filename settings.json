@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "input=$(cat); if printf \"%s\" \"$input\" | grep -q '\"gh pr create'; then git fetch origin main && BEHIND=$(git rev-list --count HEAD..origin/main) && if [ \"$BEHIND\" -gt 0 ]; then git rebase origin/main && git push --force-with-lease origin \"$(git branch --show-current)\"; fi; fi"
+            "command": "input=$(cat); cmd=$(printf \"%s\" \"$input\" | jq -r '.tool_input.command // \"\"'); printf \"%s\" \"$cmd\" | grep -qE '(^|[^[:alnum:]_])gh pr create' || exit 0; base=$(printf \"%s\" \"$cmd\" | sed -nE 's/.*(--base|-B)[= ]+[\"'\\'']?([^ \"'\\'']+).*/\\2/p' | head -1); base=${base:-main}; git fetch origin \"$base\" && BEHIND=$(git rev-list --count HEAD..origin/\"$base\") && if [ \"$BEHIND\" -gt 0 ]; then git rebase origin/\"$base\" && git push --force-with-lease origin \"$(git branch --show-current)\"; fi"
           }
         ]
       }
