@@ -1,5 +1,5 @@
 {
-  "lastUpdated": 1796809409127,
+  "lastUpdated": 1796819242874,
   "skills": [
     {
       "skillId": "import-memory",
@@ -86,38 +86,11 @@
       "updatedAt": "2026-12-05T00:00:20.033540Z"
     },
     {
-      "skillId": "skill_01HsKQNfsaXQ79YUftdHBChf",
-      "name": "pr-check",
-      "description": "Deep multi-angle code review of a pull request or working diff by fanning out six parallel finder agents (correctness, removed behavior, cross-file consistency, existing-code reuse, simplification/efficiency, altitude/conventions) and merging their findings into one ranked report. Use this whenever the user says \"check this pr\", \"review this PR\", \"review my diff/branch/changes\", pastes a GitHub/GitLab PR or MR link and asks what's wrong with it, asks for a second pair of eyes before merging or before requesting review, or asks whether a change is safe to merge — even if they don't say the word \"review\". Prefer this over an ad-hoc single-pass read of the diff, since the whole point is the parallel coverage.",
-      "source": "plugin",
-      "updatedAt": "2026-08-18T12:49:29.551811Z",
-      "backingPluginId": "plugin_01EXLoT3KhELcnDGYVjPUEHc",
-      "isOwn": true
-    },
-    {
       "skillId": "docx",
       "name": "docx",
       "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx) or Word templates (.dotx). Triggers include: any mention of Microsoft Word Documents, such as 'Word doc', 'word document', '.docx', '.dotx', 'microsoft doc'. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a deliverable as a Word or .docx file (to download, email or print), use this skill. However, if they ask for a document, page, report, memo, or notes WITHOUT naming a file format and the session offers Claude's own dedicated document or page skill or connector, use that instead, even if they will email or print it. Do NOT use for PDFs, spreadsheets, Google Docs, or coding unrelated to document generation.",
       "source": "anthropic",
       "updatedAt": "2026-12-05T00:00:20.033540Z"
-    },
-    {
-      "skillId": "skill_01Q6jzeZL3KoHwvYNXH6RZ9s",
-      "name": "pptx-deal-to-prismic-transaction",
-      "description": "Turn one slide of a deal-closing / transaction-summary PowerPoint deck (like \"2026 Deal Closing Portfolio\") into a single \"transaction\" document in the MB Partners Prismic repository (mbpartners-website), including finding and optimizing the property photo. Use this whenever the user hands over a pptx of closed deals and asks to create, add, or import a transaction into Prismic, or asks to do \"the same thing\" for another slide/deal after having done one already. Each slide in these decks = one transaction record. Make sure to trigger this any time the user mentions \"deal closing portfolio\", \"transaction slide\", \"add this deal to the CMS/website\", or references turning a slide into a Prismic entry, even if they don't say \"Prismic\" explicitly.",
-      "source": "plugin",
-      "updatedAt": "2026-07-22T09:22:27.446875Z",
-      "backingPluginId": "plugin_01NejTS2iBcswxgaiTy42Ji1",
-      "isOwn": true
-    },
-    {
-      "skillId": "skill_012DP3VFc86j3tNSHLSw3qD1",
-      "name": "cyclops-sync",
-      "description": "Sync git/GitHub activity and Claude Code session history to Cyclops (cyclops.prototyp.digital, the in-house Clockify replacement) as time entries, auto-detecting the Cyclops project from the current git repo and pushing hours automatically. Use this skill whenever the user wants to log time to Cyclops from their work — even if they don't say \"git\" or \"commits\". Trigger on phrases like: \"add to cyclops\", \"log my hours\", \"track my time\", \"add hours to cyclops\", \"sync commits to cyclops\", \"calculate hours for cyclops\", \"what should I log in cyclops\", \"cyclops entries from git\", or any variation of wanting to record development work in the company time tracker. Also trigger proactively when the user has just been reviewing their commit history and Cyclops is mentioned anywhere in the conversation. This is the Cyclops counterpart of the clockify-sync skill — prefer it over clockify-sync when the user names Cyclops.",
-      "source": "plugin",
-      "updatedAt": "2026-08-17T08:23:15.993938Z",
-      "backingPluginId": "plugin_01FeKn23bZRyeXSRp5PGumPt",
-      "isOwn": true
     }
   ]
 }
