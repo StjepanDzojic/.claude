@@ -90,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "input=$(cat); sid=$(printf \"%s\" \"$input\" | jq -r '.session_id // empty'); mkdir -p \"$HOME/.claude/state\"; [ -n \"$sid\" ] && touch \"$HOME/.claude/state/askuserquestion-$sid.needs\"; printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Your first tool call MUST be ToolSearch with query select:AskUserQuestion. A PreToolUse hook blocks all other tools until this is done.\"}}'"
+            "command": "case \"$CLAUDE_CODE_ENTRYPOINT\" in sdk-*) exit 0;; esac; input=$(cat); sid=$(printf \"%s\" \"$input\" | jq -r '.session_id // empty'); mkdir -p \"$HOME/.claude/state\"; [ -n \"$sid\" ] && touch \"$HOME/.claude/state/askuserquestion-$sid.needs\"; printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Your first tool call MUST be ToolSearch with query select:AskUserQuestion. A PreToolUse hook blocks all other tools until this is done.\"}}'"
           }
         ]
       },
